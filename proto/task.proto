@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package task;
+
+option go_package = "grpc-task-manager/proto;proto";
+
+message Empty {}
+
+message Task {
+  int32 id = 1;
+  string title = 2;
+}
+
+message TaskRequest {
+  string title = 1;
+}
+
+message TaskList {
+  repeated Task tasks = 1;
+}
+
+service TaskService {
+  rpc CreateTask (TaskRequest) returns (Task);
+  rpc GetTasks (Empty) returns (TaskList);
+  rpc StreamTasks (Empty) returns (stream Task);
+}
